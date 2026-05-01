@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Gases PRO</title>
+  <style>
+    body{font-family:Arial;background:#0f172a;color:#e5e7eb;text-align:center;margin:0}
+    h1{margin:20px}
+    .card{background:#111827;margin:15px auto;padding:15px;width:320px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+    input,select,button{width:90%;margin:6px;padding:8px;border-radius:8px;border:none}
+    button{background:#22c55e;color:#022c22;font-weight:bold;cursor:pointer}
+    .res{font-size:18px;margin-top:10px}
+    .small{font-size:12px;color:#9ca3af}
+  </style>
+</head>
+<body>
+
+<h1>Calculadora de Gases</h1>
+
+<div class="card">
+  <label>Ley:</label>
+  <select id="ley">
+    <option value="boyle">Boyle</option>
+    <option value="charles">Charles</option>
+    <option value="gay">Gay-Lussac</option>
+    <option value="general">Ley General</option>
+    <option value="ideal">Gas Ideal</option>
+  </select>
+
+  <label>Calcular:</label>
+  <select id="calc">
+    <option value="P">Presión</option>
+    <option value="V">Volumen</option>
+    <option value="T">Temperatura</option>
+    <option value="n">Moles</option>
+  </select>
+</div>
+
+<div class="card">
+  <input id="P1" placeholder="P1">
+  <input id="P2" placeholder="P2">
+  <input id="V1" placeholder="V1">
+  <input id="V2" placeholder="V2">
+  <input id="T1" placeholder="T1 (°C o K)">
+  <input id="T2" placeholder="T2 (°C o K)">
+  <input id="n" placeholder="n">
+  <p class="small">* Temperatura se convierte automáticamente a Kelvin</p>
+</div>
+
+<div class="card">
+  <button onclick="calcular()">Calcular</button>
+  <div class="res" id="res"></div>
+</div>
+
+<script>
+function toK(t){ if(!t) return null; return (t<200)? t+273 : t }
+
+function calcular(){
+  let ley=document.getElementById('ley').value
+  let calc=document.getElementById('calc').value
+
+  let P1=parseFloat(P1El.value)
+  let P2=parseFloat(P2El.value)
+  let V1=parseFloat(V1El.value)
+  let V2=parseFloat(V2El.value)
+  let T1=toK(parseFloat(T1El.value))
+  let T2=toK(parseFloat(T2El.value))
+  let n=parseFloat(nEl.value)
+
+  let R=0.082
+  let r=""
+
+  try{
+    if(ley==='boyle'){
+      if(calc==='P') r=P2=(P1*V1)/V2
+      if(calc==='V') r=V2=(P1*V1)/P2
+    }
+
+    if(ley==='charles'){
+      if(calc==='V') r=V2=(V1*T2)/T1
+      if(calc==='T') r=T2=(V2*T1)/V1
+    }
+
+    if(ley==='gay'){
+      if(calc==='P') r=P2=(P1*T2)/T1
+      if(calc==='T') r=T2=(P2*T1)/P1
+    }
+
+    if(ley==='general'){
+      r=(P1*V1*T2)/(T1*P2)
+    }
+
+    if(ley==='ideal'){
+      if(calc==='n') r=(P1*V1)/(R*T1)
+      if(calc==='P') r=(n*R*T1)/V1
+      if(calc==='V') r=(n*R*T1)/P1
+      if(calc==='T') r=(P1*V1)/(n*R)
+    }
+
+    if(!r || isNaN(r)) throw "faltan datos"
+
+    res.innerText="Resultado: "+Number(r).toFixed(3)
+  }
+  catch(e){ res.innerText="Error: faltan datos" }
+}
+
+const P1El=document.getElementById('P1')
+const P2El=document.getElementById('P2')
+const V1El=document.getElementById('V1')
+const V2El=document.getElementById('V2')
+const T1El=document.getElementById('T1')
+const T2El=document.getElementById('T2')
+const nEl=document.getElementById('n')
+const res=document.getElementById('res')
+</script>
+
+</body>
+</html>
